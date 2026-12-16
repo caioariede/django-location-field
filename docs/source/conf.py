@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # django-location-field documentation build configuration file, created by
 # sphinx-quickstart on Wed Jan 20 23:21:06 2016.
