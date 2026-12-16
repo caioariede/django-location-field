@@ -12,21 +12,43 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v3
-      - uses: pre-commit/action@v3.0.0
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+      - uses: pre-commit/action@v3.0.1
 
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.10", "3.11"]
-        toxenv: ["dj22", "dj32"]
+        include:
+          - { python: "3.9", toxenv: dj22 }
+          - { python: "3.9", toxenv: dj32 }
+          - { python: "3.9", toxenv: dj42 }
+          - { python: "3.10", toxenv: dj22 }
+          - { python: "3.10", toxenv: dj32 }
+          - { python: "3.10", toxenv: dj42 }
+          - { python: "3.10", toxenv: dj52 }
+          - { python: "3.11", toxenv: dj22 }
+          - { python: "3.11", toxenv: dj32 }
+          - { python: "3.11", toxenv: dj42 }
+          - { python: "3.11", toxenv: dj52 }
+          - { python: "3.12", toxenv: dj42 }
+          - { python: "3.12", toxenv: dj52 }
+          - { python: "3.12", toxenv: dj60 }
+          - { python: "3.12", toxenv: dj61 }
+          - { python: "3.13", toxenv: dj52 }
+          - { python: "3.13", toxenv: dj60 }
+          - { python: "3.13", toxenv: dj61 }
+          - { python: "3.14", toxenv: dj52 }
+          - { python: "3.14", toxenv: dj60 }
+          - { python: "3.14", toxenv: dj61 }
+          - { python: "3.15", toxenv: dj61 }
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install tox and any other packages
@@ -37,14 +59,36 @@ jobs:
   test-spatial:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.10", "3.11"]
-        toxenv: ["dj22", "dj32"]
+        include:
+          - { python: "3.9", toxenv: dj22 }
+          - { python: "3.9", toxenv: dj32 }
+          - { python: "3.9", toxenv: dj42 }
+          - { python: "3.10", toxenv: dj22 }
+          - { python: "3.10", toxenv: dj32 }
+          - { python: "3.10", toxenv: dj42 }
+          - { python: "3.10", toxenv: dj52 }
+          - { python: "3.11", toxenv: dj22 }
+          - { python: "3.11", toxenv: dj32 }
+          - { python: "3.11", toxenv: dj42 }
+          - { python: "3.11", toxenv: dj52 }
+          - { python: "3.12", toxenv: dj42 }
+          - { python: "3.12", toxenv: dj52 }
+          - { python: "3.12", toxenv: dj60 }
+          - { python: "3.12", toxenv: dj61 }
+          - { python: "3.13", toxenv: dj52 }
+          - { python: "3.13", toxenv: dj60 }
+          - { python: "3.13", toxenv: dj61 }
+          - { python: "3.14", toxenv: dj52 }
+          - { python: "3.14", toxenv: dj60 }
+          - { python: "3.14", toxenv: dj61 }
+          - { python: "3.15", toxenv: dj61 }
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Update apt
@@ -64,11 +108,13 @@ jobs:
       - test-spatial
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Setup Python
-        uses: actions/setup-python@v4
-      - name: Install twine
-        run: pip install twine
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install build tools
+        run: pip install twine setuptools wheel
       - name: Build package
         run: ./scripts/build-package.sh
       - name: Publish package

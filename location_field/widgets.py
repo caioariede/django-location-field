@@ -1,6 +1,5 @@
 import json
 
-import six
 from django import forms
 from django.conf import settings
 from django.forms import widgets
@@ -18,18 +17,18 @@ class LocationWidget(widgets.TextInput):
         }
         if kwargs.get("zoom"):
             self.options["map.zoom"] = kwargs.get("zoom")
-        super(LocationWidget, self).__init__(attrs)
+        super().__init__(attrs)
 
     def render(self, name, value, attrs=None, renderer=None):
         if value is not None:
             try:
-                if isinstance(value, six.string_types):
+                if isinstance(value, str):
                     lat, lng = value.split(",")
                 else:
                     lng = value.x
                     lat = value.y
 
-                value = "%s,%s" % (
+                value = "{},{}".format(
                     float(lat),
                     float(lng),
                 )
@@ -54,9 +53,7 @@ class LocationWidget(widgets.TextInput):
         kwargs = {}
         if renderer is not None:
             kwargs["renderer"] = renderer
-        text_input = super(LocationWidget, self).render(
-            name, value, attrs=attrs, **kwargs
-        )
+        text_input = super().render(name, value, attrs=attrs, **kwargs)
 
         return render_to_string(
             "location_field/map_widget.html",

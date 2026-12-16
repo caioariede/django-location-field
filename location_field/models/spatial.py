@@ -8,7 +8,7 @@ class LocationField(BaseLocationField, PointField):
     formfield_class = forms.LocationField
 
     def __init__(self, *args, **kwargs):
-        super(LocationField, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         kwargs.pop("based_fields", None)
         kwargs.pop("zoom", None)

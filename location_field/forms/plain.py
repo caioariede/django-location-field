@@ -22,4 +22,4 @@ class PlainLocationField(fields.CharField):
             if attr in kwargs:
                 dwargs[attr] = kwargs[attr]
 
-        super(PlainLocationField, self).__init__(*args, **dwargs)
+        super().__init__(*args, **dwargs)
